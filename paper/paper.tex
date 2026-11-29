@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,graphicx,natbib,hyperref,setspace,caption}
+\hypersetup{pdftitle={Who Pays for Oil Shocks?},pdfauthor={Syeda Zainab Fatima},colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setstretch{1.15}
+\captionsetup{font=small,labelfont=bf}
+\input{../results/tables/numbers.tex}
+
+\title{\textbf{Who Pays for Oil Shocks?}\\[0.3em]
+\large Import Dependence and the Asymmetric Growth Effects of Oil Price Increases, 1990--2022}
+\author{Syeda Zainab Fatima\thanks{BSc Economics, Data and Computer Science, Lahore University of Management Sciences (LUMS). Working paper draft. All data, code and results are reproducible with one command from \url{https://github.com/szfzainab/oil-shocks-growth}. Code development was assisted by AI tools; all specifications and results were checked by the author.}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Using a panel of \NCountries{} countries over 1990--2022 and panel local projections, I estimate how real GDP responds to oil price increases depending on a country's pre-determined net oil import dependence. A one-standard-deviation Hamilton net oil price increase (\ShockSD{} log points) raises the real GDP of net oil exporters by about \ExpH\% after four years (s.e.\ \ExpHse) but leaves full importers essentially unaffected ($\ImpH\%$, s.e.\ \ImpHse). Exploiting only within-year cross-country variation (year fixed effects), the importer--exporter growth gap widens steadily to \GapH{} percentage points after four years (s.e.\ \GapHse). The gap survives seven robustness checks (range $\RobMax$ to $\RobMin$ pp, all $|t| \geq \RobTmin$) and a placebo test on pre-shock growth. In the post-1990 world, oil shocks look less like a global recession tax and more like a large, persistent transfer of growth from importers to exporters.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{JEL:} E32, F44, Q43. \quad \textbf{Keywords:} oil shocks, local projections, terms of trade, heterogeneity.
+
+\section{Introduction}
+
+Since \citet{hamilton1983}, oil price increases have been treated as a leading cause of recessions. Yet the large price run-ups of the 2000s were followed by surprisingly mild output losses in advanced importers \citep{blanchardgali2010}, and part of the reason is that many price increases are driven by strong global demand rather than supply disruptions \citep{kilian2009}. Both facts point to the same question: \emph{who} actually bears the cost of an oil shock?
+
+This paper answers it with a simple design. Oil price shocks are common to all countries in a year, but countries differ sharply in how much of their oil they import. If oil shocks work mainly through the terms of trade, the growth response should be ordered by import dependence: exporters gain income, importers lose it. Measuring dependence \emph{before} the estimation window (1980--86) avoids the concern that dependence itself responds to prices. Including year fixed effects then absorbs every shock common to all countries (world recessions, global demand, the 2008 financial crisis, COVID), so the differential importer--exporter response is identified only from cross-country variation within the same year.
+
+I find three results. First, exporters' GDP rises persistently after an oil price increase. Second, importers' GDP barely moves on average, consistent with the ``2000s are different'' view. Third, the gap between the two is large, grows over four years and is statistically robust. Oil shocks after 1990 are best understood as redistributing growth across countries rather than reducing it everywhere.
+
+\section{Data}
+
+\paragraph{Oil price shocks.} I use the monthly WTI spot price (US EIA), averaged over complete calendar years and deflated by the US CPI (World Bank WDI). Following \citet{hamilton1996,hamilton2003}, the baseline shock is the \emph{net oil price increase}:
+\begin{equation}
+S_t = \max\Big\{0,\; p_t - \max(p_{t-1},p_{t-2},p_{t-3})\Big\},
+\end{equation}
+where $p_t$ is 100 times the log real price. $S_t$ is positive only when prices exceed their recent peak, which filters out recoveries from earlier falls \citep{mork1989}. Figure~\ref{fig:oil} shows the series; its standard deviation over 1990--2022 is \ShockSD{} log points. As robustness checks I use the symmetric change $\Delta p_t$ and Brent prices.
+
+\paragraph{Output and import dependence.} Real GDP is from the Maddison Project \citep{maddison2024} and oil consumption and production (TWh) from the Energy Institute \emph{Statistical Review of World Energy}, both via Our World in Data. Net import dependence is
+\begin{equation}
+M_i = \frac{\overline{C}_i - \overline{P}_i}{\overline{C}_i} \in [-1,1],
+\end{equation}
+with consumption $C$ and production $P$ averaged over the pre-sample years 1980--86 and truncated at $-1$. $M_i = 1$ for a country that imports all its oil (e.g.\ South Korea), $M_i \approx 0$ for a self-sufficient one, and $M_i = -1$ for large exporters (e.g.\ Saudi Arabia, Norway). I keep countries consuming at least 10 TWh of oil in the pre-sample and drop Iraq and Kuwait, whose GDP paths are dominated by war (they are restored in a robustness check). The final sample has \NCountries{} countries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../results/figures/fig1_oil_shocks.png}
+\caption{Real WTI price and the Hamilton net oil price increase, 1987--2022.}
+\label{fig:oil}
+\end{figure}
+
+\section{Empirical strategy}
+
+I estimate panel local projections \citep{jorda2005} for horizons $h = 0,\dots,4$:
+\begin{equation}
+y_{i,t+h} - y_{i,t-1} = \alpha_i^h + \beta^h S_t + \gamma^h (S_t \times M_i)
++ \sum_{\ell=1}^{2}\Big(\rho_\ell^h g_{i,t-\ell} + \theta_\ell^h S_{t-\ell} + \kappa_\ell^h S_{t-\ell}M_i\Big) + \varepsilon_{i,t+h},
+\label{eq:lp}
+\end{equation}
+where $y_{i,t}$ is 100 times log real GDP, $g_{i,t}$ is annual growth and $\alpha_i^h$ are country fixed effects. The cumulative response of a full importer is $\beta^h + \gamma^h$ and of an exporter $\beta^h - \gamma^h$. Local projections are robust to misspecification of the dynamics and, in large samples, estimate the same impulse responses as VARs \citep{plagborgwolf2021}.
+
+In the preferred specification I replace $\beta^h S_t$ (and the common lags) with year fixed effects $\delta_t^h$. The level response is then absorbed, but the importer--exporter gap $2\gamma^h$ is identified only from differences across countries in the same year, so it is robust to any confounder common to all countries. Because the shock is common within a year and outcomes are serially correlated within countries, standard errors are two-way clustered by country and year \citep{cameron2011}. All responses are scaled to a one-standard-deviation shock.
+
+\section{Results}
+
+Table~\ref{tab:main} and Figure~\ref{fig:irf} report the main estimates. On impact, both groups grow slightly faster, which is consistent with many oil price increases coinciding with strong world demand \citep{kilian2009}. The paths then diverge. Exporters' GDP keeps rising, reaching \ExpH\% above its pre-shock path after four years. Importers' GDP stays flat and ends at $\ImpH\%$, statistically indistinguishable from zero.
+
+The year-fixed-effects estimate of the gap is the cleanest number. It starts at $\GapZero$ pp on impact (s.e.\ \GapZerose) and widens monotonically to $\GapH$ pp after four years (s.e.\ \GapHse). The individual group responses are imprecise, but the difference between them is estimated precisely because common shocks cancel out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/fig2_importers_vs_exporters.png}
+\caption{Cumulative real GDP response (\%) to a one-s.d.\ net oil price increase. Left: pooled specification, evaluated at $M=-1$ and $M=+1$. Right: importer minus exporter gap ($2\gamma^h$) with country and year fixed effects. Shaded areas are 90\% confidence bands with two-way clustered standard errors.}
+\label{fig:irf}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Cumulative GDP response (\%) to a one-s.d.\ oil shock}
+\label{tab:main}
+\small
+\input{../results/tables/table1_main.tex}
+\par\vspace{0.4em}
+\begin{minipage}{0.9\textwidth}\footnotesize
+Notes: Panel local projections, equation~(\ref{eq:lp}). Rows 1--2: country FE; row 3: country and year FE. Standard errors two-way clustered by country and year in parentheses. Observations refer to the year-FE specification.
+\end{minipage}
+\end{table}
+
+\paragraph{Robustness.} Table~\ref{tab:rob} re-estimates the four-year gap under alternative choices: a symmetric shock measure, Brent prices, restoring Iraq and Kuwait, dropping the 16 transition economies whose 1990s collapses could coincide with low oil prices, a binary importer indicator and shocks from 2000 onward only. The gap ranges from $\RobMin$ to $\RobMax$ pp, with $|t| \geq \RobTmin$ throughout.
+
+\paragraph{Placebo.} If importers and exporters were already on different growth paths before shocks hit, the gap could be spurious. Regressing \emph{pre}-shock growth ($y_{i,t-1}-y_{i,t-4}$) on $S_t \times M_i$ with country and year fixed effects gives a gap of \Placebo{} pp (s.e.\ \Placebose), which is small and insignificant.
+
+\begin{table}[t]
+\centering
+\caption{Robustness of the four-year importer--exporter gap (pp per one-s.d.\ shock)}
+\label{tab:rob}
+\small
+\input{../results/tables/table2_robustness.tex}
+\par\vspace{0.4em}
+\begin{minipage}{0.9\textwidth}\footnotesize
+Notes: All rows include country and year fixed effects and two-way clustered standard errors. Each row scales by the standard deviation of its own shock measure.
+\end{minipage}
+\end{table}
+
+\section{Discussion and limitations}
+
+The results fit a terms-of-trade view of oil shocks: higher prices move income from importers to exporters, and exporters' extra spending and investment show up as faster growth for several years. The near-zero average response of importers matches the argument that more flexible labour markets, credible monetary policy and lower oil intensity have weakened the classic recessionary channel \citep{blanchardgali2010}.
+
+Three limitations matter. First, the shock is not separated into supply and demand components \citep{kilian2009}; demand-driven increases may help exporters while also supporting importers' exports, so the level responses should be read as averages over shock types. Second, the sample has 33 years of a common shock, so time-series uncertainty remains large for the level responses; the year-FE gap is much more precise. Third, import dependence is a summary measure: refinery capacity, fuel subsidies, exchange-rate regimes and sovereign wealth funds likely shape the response. Interacting the shock with these characteristics, and splitting shocks into supply and demand components, are natural next steps.
+
+\section{Conclusion}
+
+Across \NCountries{} countries since 1990, oil price increases have not been a uniform drag on world growth. They have been a redistribution: exporters gain several percent of GDP over four years, importers on average lose little in absolute terms, and the gap between them is large and robust. For policymakers in importing economies the relevant risk is falling behind exporters in relative income; for exporters, the gains are large enough to make counter-cyclical saving rules important.
+
+\begin{thebibliography}{99}\small
+\bibitem[Blanchard and Gal\'{\i}(2010)]{blanchardgali2010} Blanchard, O.\,J. and J.\ Gal\'{\i} (2010). The macroeconomic effects of oil price shocks: Why are the 2000s so different from the 1970s? In J.\ Gal\'{\i} and M.\ Gertler (eds.), \emph{International Dimensions of Monetary Policy}, 373--421. University of Chicago Press.
+\bibitem[Bolt and van Zanden(2024)]{maddison2024} Bolt, J.\ and J.\,L.\ van Zanden (2024). Maddison-style estimates of the evolution of the world economy: A new 2023 update. \emph{Journal of Economic Surveys}.
+\bibitem[Cameron et al.(2011)]{cameron2011} Cameron, A.\,C., J.\,B.\ Gelbach and D.\,L.\ Miller (2011). Robust inference with multiway clustering. \emph{Journal of Business \& Economic Statistics} 29(2), 238--249.
+\bibitem[Hamilton(1983)]{hamilton1983} Hamilton, J.\,D.\ (1983). Oil and the macroeconomy since World War II. \emph{Journal of Political Economy} 91(2), 228--248.
+\bibitem[Hamilton(1996)]{hamilton1996} Hamilton, J.\,D.\ (1996). This is what happened to the oil price--macroeconomy relationship. \emph{Journal of Monetary Economics} 38(2), 215--220.
+\bibitem[Hamilton(2003)]{hamilton2003} Hamilton, J.\,D.\ (2003). What is an oil shock? \emph{Journal of Econometrics} 113(2), 363--398.
+\bibitem[Jord\`a(2005)]{jorda2005} Jord\`a, \`O.\ (2005). Estimation and inference of impulse responses by local projections. \emph{American Economic Review} 95(1), 161--182.
+\bibitem[Kilian(2009)]{kilian2009} Kilian, L.\ (2009). Not all oil price shocks are alike: Disentangling demand and supply shocks in the crude oil market. \emph{American Economic Review} 99(3), 1053--1069.
+\bibitem[Mork(1989)]{mork1989} Mork, K.\,A.\ (1989). Oil and the macroeconomy when prices go up and down: An extension of Hamilton's results. \emph{Journal of Political Economy} 97(3), 740--744.
+\bibitem[Plagborg-M{\o}ller and Wolf(2021)]{plagborgwolf2021} Plagborg-M{\o}ller, M.\ and C.\,K.\ Wolf (2021). Local projections and VARs estimate the same impulse responses. \emph{Econometrica} 89(2), 955--980.
+\end{thebibliography}
+
+\end{document}

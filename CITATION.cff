@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Who Pays for Oil Shocks? Import Dependence and the Asymmetric Growth Effects of Oil Price Increases, 1990-2022"
+authors:
+  - family-names: Fatima
+    given-names: Syeda Zainab
+    affiliation: "Lahore University of Management Sciences"
+type: software
+date-released: 2026-11-27
+url: "https://github.com/szfzainab/oil-shocks-growth"
+license: MIT
